@@ -1,0 +1,45 @@
+# MediaLib Server — NAS / Linux Docker Compose 生产部署模板
+# 镜像多架构支持：linux/amd64（x86_64）与 linux/arm64（ARM64）
+# 使用方式：docker compose pull && docker compose up -d
+
+services:
+  medialib:
+    image: ghcr.io/zhangqingxi/medialib:latest
+    container_name: medialib-server
+    restart: unless-stopped
+    ports:
+      - "8360:8360"           # WebUI 海报墙 / 管理后台 / REST API / WebSocket / /api/stream 串流
+      - "8361:8361"           # 独立 WebDAV 共享服务
+      - "8362:8362"           # MediaLib-Player 四端 gRPC 底层通信与进度同步
+      - "8445:8445"           # 独立 SMB 共享服务（芝杜/局域网挂载）
+      - "18088:18088/udp"     # 局域网播放器 UDP 自动发现广播
+    environment:
+      - TZ=Asia/Shanghai
+      - MEDIALIB_ADDR=:8360
+      - MEDIALIB_WEBDAV_ADDR=:8361
+      - MEDIALIB_GRPC_ADDR=:8362
+      - MEDIALIB_SMB_ADDR=:8445
+      - MEDIALIB_DATA_DIR=/app/.medialib
+      - MEDIALIB_WEB_DIR=/app/web/dist
+      - MEDIALIB_MEMORY_CACHE_MB=512
+      # 建议取消下方注释并改为你的 NAS 局域网地址，供 .strm 与局域网播放器（PC / TV / 芝杜 / 手机）访问：
+      # - MEDIALIB_PLAY_HOST=http://192.168.1.100:8360
+      # 可选：填写 TMDB API Key 以启用元数据刮削（也可在 WebUI 系统设置中配置）：
+      # - TMDB_API_KEY=
+    volumes:
+      # 核心持久化数据卷（SQLite 数据库、115 授权凭据、海报本地缓存、STRM 索引与日志）
+      - ./.medialib:/app/.medialib
+      # 可选：挂载本地影音目录供直接扫描（按需取消注释）
+      # - /mnt/nas/movies:/media/movies:ro
+      # - /mnt/nas/tvshows:/media/tvshows:ro
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8360/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "20m"
+        max-file: "5"
