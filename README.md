@@ -32,10 +32,10 @@ MediaLib 是一套面向家庭影音发烧友与 NAS / PC 用户打造的 **服�
 | 终端平台 | 支持架构 | 发布包文件名 | 核心特性与专属适配 |
 | :--- | :--- | :--- | :--- |
 | **Windows PC（amd64 / x64）** | `windows/amd64` | `MediaLib-Player-{ver}-windows-x64-portable.zip` | 绿色解压即用；桌面独立外壳、D3D11VA 硬解、DirectComposition 10-bit HDR / 杜比视界 P7 FEL 合成、WASAPI 独占源码透传（TrueHD Atmos / DTS-HD MA）、内置 JRE 17 蓝光原盘全菜单、WebUI 一键拉起直播 |
-| **Windows PC（arm64）** | `windows/arm64` | `MediaLib-Player-{ver}-windows-arm64-portable.zip` | 原生 ARM64 绿色便携版（启用 ARM64 Runner 时同步产出；常规版本在 Windows 11 ARM64 上亦可通过系统 Prism 流畅运行 x64 便携版） |
-| **Android TV 电视端** | `arm64-v8a` + `armeabi-v7a` | `MediaLib-Player-{ver}-android-universal.apk` | 独立 10 英尺遥控器影院外壳；统一 `1280×720` 逻辑画布、MiniLED 零泛光锐利白框焦点、AudioTrack HDMI/ARC/eARC 源码透传、大屏二维码 / 6 位 PIN 码秒级配对 |
-| **芝杜（Zidoo）盒子端** | `armeabi-v7a` + `arm64-v8a` | `MediaLib-Player-{ver}-android-universal.apk` | 完整兼容 32 位与 64 位芝杜固件（Z9X PRO / 8K S928X-K / RTD1619BPD 等）；内嵌双架构 OpenJDK 17 BD-J 运行时，支持 **自研蓝光内核** 与 **芝杜原生播放器** 双引擎切换 |
-| **Android 手机端** | `arm64-v8a` + `armeabi-v7a` | `MediaLib-Player-{ver}-android-universal.apk` | 独立竖屏单手触控影院外壳；播控自动横屏 + 可折叠光盘触控方向键、扬声器防误透传与立体声规范降混、**内置「扫一扫」直接给电视/芝杜盒子授权**、兼容 Android 8–17 与 16KB 页对齐 |
+| **Windows PC（arm64）** | `windows/arm64` | `MediaLib-Player-{ver}-windows-arm64-portable.zip` | 原生 ARM64 绿色便携版（内置 ARM64 FFmpeg/原盘运行时与 OpenJDK 17 BD-J 运行时） |
+| **联发科 Android TV 电视端** | `arm64-v8a` + `armeabi-v7a` | `MediaLib-Player-{ver}-android-universal.apk` | 专为小米电视等联发科（MT9655 等）Android TV 打造；统一 `1280×720` 画布、MiniLED 零泛光白框焦点、硬件杜比视界直通（`c2.mtk.dvhe.st/stn`）、AudioTrack HDMI/eARC 源码透传、遥控器 5 层返回与音量原生透传、内置网络诊断与大屏扫码配对 |
+| **芝杜（Zidoo）盒子 TV 端** | `armeabi-v7a` + `arm64-v8a` | `MediaLib-Player-{ver}-android-universal.apk` | 完整兼容 32/64 位芝杜固件（Z9X PRO / 8K S928X-K / RTD1619BPD 等）；内嵌双架构 OpenJDK 17 BD-J 与 Rust `dovi` P7→P8.1 实时 RPU 注入（`OMX.realtek.video.dec.dvhe.st`），支持 **自研蓝光内核** 与 **芝杜原生播放器** 双引擎切换 |
+| **Android 手机端** | `arm64-v8a` + `armeabi-v7a` | `MediaLib-Player-{ver}-android-universal.apk` | 独立竖屏单手触控影院外壳；播控自动横屏 + 原始 DAR 无拉伸渲染 + 可折叠光盘触控方向键、扬声器防误透传与立体声规范降混、**内置「扫一扫」直接给电视/芝杜盒子授权**、内置网络诊断、兼容 Android 8–17 与 16KB 页对齐 |
 
 > **为什么 Android TV、芝杜盒子、Android 手机共用同一份 Universal APK？**
 > - 单份通用 APK 已内置 `arm64-v8a` 与 `armeabi-v7a` 双架构原生播放内核及两套精简 OpenJDK 17 运行时（**纯内置、零外置依赖**），避免用户反复区分盒子是 32 位还是 64 位固件。
